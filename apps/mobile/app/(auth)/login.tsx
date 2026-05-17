@@ -1,17 +1,5 @@
-import { View, Text, StyleSheet } from 'react-native'
+import { LoginScreen } from '../../src/features/auth/screens/LoginScreen';
 
-export default function LoginScreen() {
-  return (
-    <View style={styles.container}>
-      <Text>Login</Text>
-    </View>
-  )
+export default function LoginRoute() {
+  return <LoginScreen />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-})

@@ -1,17 +1,11 @@
-import { View, Text, StyleSheet } from 'react-native'
+import { Stack } from 'expo-router';
 
 export default function AuthLayout() {
   return (
-    <View style={styles.container}>
-      <Text>Auth</Text>
-    </View>
-  )
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="splash" />
+      <Stack.Screen name="login" />
+      <Stack.Screen name="verify" />
+    </Stack>
+  );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-})
