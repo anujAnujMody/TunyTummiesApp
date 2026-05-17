@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.turbo/
+dist/
+build/
+.next/
+.expo/
+
+# Lock files (commit pnpm-lock.yaml specifically)
+# pnpm-lock.yaml
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Testing
+coverage/
+
+# Misc
+*.log
+*.tgz
