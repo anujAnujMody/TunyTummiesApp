@@ -9,6 +9,7 @@ interface ButtonProps {
   onPress: () => void;
   children: React.ReactNode;
   icon?: React.ReactNode;
+  testID?: string;
 }
 
 export function Button({
@@ -19,6 +20,7 @@ export function Button({
   onPress,
   children,
   icon,
+  testID,
 }: ButtonProps) {
   const buttonStyle = [
     styles.base,
@@ -42,6 +44,7 @@ export function Button({
       onPress={onPress}
       disabled={disabled || loading}
       activeOpacity={0.7}
+      testID={testID}
     >
       {loading ? (
         <ActivityIndicator color={variant === 'ghost' ? colors.primary : colors.white} testID="loading-indicator" />

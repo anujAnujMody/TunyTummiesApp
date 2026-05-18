@@ -29,7 +29,7 @@ describe('useAuth', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    (useAuthStore as jest.Mock).mockReturnValue({
+    (useAuthStore as unknown as jest.Mock).mockReturnValue({
       setProfile: mockSetProfile,
       setLoading: mockSetLoading,
       setError: mockSetError,
@@ -37,7 +37,7 @@ describe('useAuth', () => {
   });
 
   it('should send OTP successfully', async () => {
-    const mockConfirm = { confirm: jest.fn() };
+    const mockConfirm = { confirm: jest.fn(), verificationId: 'test-id' };
     (firebaseAuth.sendOTP as jest.Mock).mockResolvedValue(mockConfirm);
 
     const { result } = renderHook(() => useAuth());
@@ -65,8 +65,8 @@ describe('useAuth', () => {
   });
 
   it('should verify OTP and fetch profile', async () => {
-    const mockConfirm = { confirm: jest.fn() };
-    const mockProfile = { id: 'uid-123', phone: '+919876543210', role: 'parent' };
+    const mockConfirm = { confirm: jest.fn(), verificationId: 'test-id' };
+    const mockProfile = { id: 'uid-123', phone: '+919876543210', role: 'parent', email: null, full_name: 'Test', referral_code: 'ABC', created_at: '2026-01-01' };
     (firebaseAuth.verifyOTP as jest.Mock).mockResolvedValue('uid-123');
     (supabaseApi.getProfile as jest.Mock).mockResolvedValue(mockProfile);
 
@@ -82,7 +82,7 @@ describe('useAuth', () => {
   });
 
   it('should handle verify OTP error', async () => {
-    const mockConfirm = { confirm: jest.fn() };
+    const mockConfirm = { confirm: jest.fn(), verificationId: 'test-id' };
     (firebaseAuth.verifyOTP as jest.Mock).mockRejectedValue(new Error('Invalid OTP'));
 
     const { result } = renderHook(() => useAuth());

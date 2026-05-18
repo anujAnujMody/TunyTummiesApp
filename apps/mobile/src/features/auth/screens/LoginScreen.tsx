@@ -47,6 +47,7 @@ export function LoginScreen() {
           onChangeText={setPhone}
           onSubmit={handleSubmit}
           disabled={isLoading}
+          loading={isLoading}
           error={error ?? undefined}
         />
       </View>

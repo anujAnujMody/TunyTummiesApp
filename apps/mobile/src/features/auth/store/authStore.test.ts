@@ -1,4 +1,5 @@
 import { useAuthStore } from './authStore';
+import type { Profile } from '@tiny-tummies/shared';
 
 describe('authStore', () => {
   beforeEach(() => {
@@ -15,7 +16,7 @@ describe('authStore', () => {
   });
 
   it('should set profile', () => {
-    const mockProfile = { id: '123', phone: '+919876543210', role: 'parent' };
+    const mockProfile: Profile = { id: '123', phone: '+919876543210', role: 'parent', email: null, full_name: 'Test', referral_code: 'ABC123', created_at: '2026-01-01' };
     useAuthStore.getState().setProfile(mockProfile);
     expect(useAuthStore.getState().profile).toEqual(mockProfile);
   });
@@ -32,12 +33,14 @@ describe('authStore', () => {
 
   it('should clear error when setting profile', () => {
     useAuthStore.getState().setError('Error');
-    useAuthStore.getState().setProfile({ id: '123', phone: '+91', role: 'parent' });
+    const mockProfile: Profile = { id: '123', phone: '+91', role: 'parent', email: null, full_name: 'Test', referral_code: 'ABC', created_at: '2026-01-01' };
+    useAuthStore.getState().setProfile(mockProfile);
     expect(useAuthStore.getState().error).toBeNull();
   });
 
   it('should sign out and clear state', () => {
-    useAuthStore.getState().setProfile({ id: '123', phone: '+91', role: 'parent' });
+    const mockProfile: Profile = { id: '123', phone: '+91', role: 'parent', email: null, full_name: 'Test', referral_code: 'ABC', created_at: '2026-01-01' };
+    useAuthStore.getState().setProfile(mockProfile);
     useAuthStore.getState().setError('Error');
     useAuthStore.getState().signOut();
     const state = useAuthStore.getState();

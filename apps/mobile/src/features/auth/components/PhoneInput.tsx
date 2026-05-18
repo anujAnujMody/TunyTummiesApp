@@ -7,10 +7,11 @@ interface PhoneInputProps {
   onChangeText: (text: string) => void;
   onSubmit: () => void;
   disabled?: boolean;
+  loading?: boolean;
   error?: string;
 }
 
-export function PhoneInput({ value, onChangeText, onSubmit, disabled, error }: PhoneInputProps) {
+export function PhoneInput({ value, onChangeText, onSubmit, disabled, loading, error }: PhoneInputProps) {
   const isValid = value.length === 10;
 
   return (
@@ -31,11 +32,12 @@ export function PhoneInput({ value, onChangeText, onSubmit, disabled, error }: P
           keyboardType="phone-pad"
           maxLength={10}
           editable={!disabled}
+          testID="phone-input"
         />
       </View>
       {error && <Text style={styles.errorText}>{error}</Text>}
       <View style={styles.buttonContainer}>
-        <Button onPress={onSubmit} disabled={!isValid || disabled} size="lg">
+        <Button onPress={onSubmit} disabled={!isValid || disabled} loading={loading} size="lg" testID="continue-button">
           Continue
         </Button>
       </View>

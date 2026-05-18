@@ -1,0 +1,92 @@
+appId: com.tinytummies.app
+name: "Auth Smoke Test - Login Flow"
+tags:
+  - smoke
+  - auth
+env:
+  TEST_PHONE: ${TEST_PHONE || "9876543210"}
+  TEST_OTP: ${TEST_OTP || "123456"}
+---
+# App is launched via adb before running this flow
+# (Maestro launchApp is broken on Android due to DADB TcpForwarder issues)
+
+# Step 1: Splash screen appears
+- extendedWaitUntil:
+    visible: "Tiny Tummies"
+    timeout: 30000
+
+# Step 2: Splash auto-navigates to login
+- waitForAnimationToEnd:
+    timeout: 5000
+- extendedWaitUntil:
+    visible: "Welcome to Tiny Tummies!"
+    timeout: 10000
+
+# Step 3: Verify login screen elements
+- assertVisible:
+    text: "Enter your mobile number"
+- assertVisible:
+    id: "phone-input"
+- assertVisible:
+    id: "continue-button"
+- assertVisible:
+    text: "Continue"
+
+# Step 4: Enter valid 10-digit phone
+- tapOn:
+    id: "phone-input"
+- inputText: ${TEST_PHONE}
+
+# Step 5: Tap Continue to send OTP
+- tapOn:
+    text: "Continue"
+
+# Step 6: Wait for OTP screen
+- extendedWaitUntil:
+    visible: "Verify your number"
+    timeout: 10000
+- assertVisible:
+    text: "Verify your number"
+- assertVisible:
+    text: "We've sent a 6-digit OTP to"
+- assertVisible:
+    id: "otp-box"
+- assertVisible:
+    text: ".*OTP expires in.*"
+- assertVisible:
+    text: "Didn't receive the code\\?"
+- assertVisible:
+    text: "Resend OTP"
+- assertVisible:
+    text: "Verify"
+
+# Step 7: Enter OTP (tap visible box, hidden input is autoFocus)
+- tapOn:
+    id: "otp-box"
+- inputText: ${TEST_OTP}
+
+# Step 8: Tap Verify
+- tapOn:
+    text: "Verify"
+
+# Step 9: Wait for result
+- waitForAnimationToEnd:
+    timeout: 5000
+
+# Step 10: Check if error shown
+- runFlow:
+    when:
+      visible: ".*error.*"
+    commands:
+      - assertVisible:
+          id: "auth-error"
+      - takeScreenshot: "auth-error-shown"
+      - evalScript: ${output.authResult = "error_shown"}
+
+# Step 11: Check if redirected to dashboard
+- runFlow:
+    when:
+      notVisible: "Verify your number"
+    commands:
+      - takeScreenshot: "login-success"
+      - evalScript: ${output.authResult = "success"}

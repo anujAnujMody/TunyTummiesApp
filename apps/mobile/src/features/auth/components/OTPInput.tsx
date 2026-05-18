@@ -11,6 +11,7 @@ interface OTPInputProps {
   isExpired: boolean;
   canResend: boolean;
   onResend: () => void;
+  loading?: boolean;
 }
 
 export function OTPInput({
@@ -22,17 +23,18 @@ export function OTPInput({
   isExpired,
   canResend,
   onResend,
+  loading,
 }: OTPInputProps) {
-  const isComplete = value.length === 4;
+  const isComplete = value.length === 6;
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Verify your number</Text>
-      <Text style={styles.subtitle}>We&apos;ve sent a 4-digit OTP to</Text>
+      <Text style={styles.subtitle}>We&apos;ve sent a 6-digit OTP to</Text>
       <Text style={styles.phone}>+91 &bull;&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull;0</Text>
 
       <View style={styles.otpContainer}>
-        {[0, 1, 2, 3].map((index) => (
+        {[0, 1, 2, 3, 4, 5].map((index) => (
           <View
             key={index}
             style={[
@@ -54,7 +56,7 @@ export function OTPInput({
         value={value}
         onChangeText={onChangeText}
         keyboardType="number-pad"
-        maxLength={4}
+        maxLength={6}
         testID="otp-input"
         autoFocus
       />
@@ -77,7 +79,7 @@ export function OTPInput({
       </View>
 
       <View style={styles.buttonContainer}>
-        <Button onPress={onSubmit} disabled={!isComplete} size="lg">
+        <Button onPress={onSubmit} disabled={!isComplete} loading={loading} size="lg">
           Verify
         </Button>
       </View>
@@ -90,10 +92,10 @@ const styles = StyleSheet.create({
   title: { fontSize: typography.sizes.h1, color: colors.textDark, fontWeight: typography.weights.bold as any, marginBottom: spacing.xs },
   subtitle: { fontSize: typography.sizes.body, color: colors.textGray, marginBottom: spacing.xs },
   phone: { fontSize: typography.sizes.h2, color: colors.textDark, fontWeight: typography.weights.semibold as any, marginBottom: spacing.xl },
-  otpContainer: { flexDirection: 'row', gap: spacing.md, marginBottom: spacing.lg },
+  otpContainer: { flexDirection: 'row', gap: spacing.xs, marginBottom: spacing.lg, justifyContent: 'center' },
   otpBox: {
-    width: 56,
-    height: 64,
+    width: 40,
+    height: 48,
     borderWidth: 2,
     borderColor: colors.border,
     borderRadius: 12,

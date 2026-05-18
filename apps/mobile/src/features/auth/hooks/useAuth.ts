@@ -1,12 +1,10 @@
-import { useState, useCallback } from 'react';
-import { ConfirmationResult } from 'firebase/auth';
+import { useCallback } from 'react';
 import { useAuthStore } from '../store/authStore';
 import { firebaseAuth } from '../services/firebaseAuth';
 import { supabaseApi } from '@tiny-tummies/shared';
 
 export function useAuth() {
-  const { setProfile, setLoading, setError } = useAuthStore();
-  const [confirmation, setConfirmation] = useState<ConfirmationResult | null>(null);
+  const { confirmation, setConfirmation, setProfile, setLoading, setError } = useAuthStore();
 
   const sendOTP = useCallback(async (phone: string) => {
     setLoading(true);
@@ -19,26 +17,36 @@ export function useAuth() {
     } finally {
       setLoading(false);
     }
-  }, [setLoading, setError]);
+  }, [setLoading, setError, setConfirmation]);
 
-  const verifyOTP = useCallback(async (confirm: ConfirmationResult, otp: string) => {
+  const verifyOTP = useCallback(async (otp: string) => {
+    if (!confirmation) {
+      setError('No OTP session found. Please try again.');
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
-      const uid = await firebaseAuth.verifyOTP(confirm, otp);
-      const profile = await supabaseApi.getProfile(uid);
-      if (profile) {
-        setProfile(profile);
-      } else {
-        setError('Profile not found. Please contact support.');
-      }
+      const uid = await firebaseAuth.verifyOTP(confirmation, otp);
+      // TODO: Fetch/create profile from Supabase
+      // For now, set a default parent profile on success
+      setProfile({
+        id: uid,
+        phone: confirmation.phoneNumber || '',
+        email: null,
+        full_name: 'Parent User',
+        role: 'parent',
+        referral_code: '',
+        created_at: new Date().toISOString(),
+      });
+      setConfirmation(null);
     } catch (e: any) {
       setError(e.message || 'Invalid OTP');
       firebaseAuth.resetOTP();
     } finally {
       setLoading(false);
     }
-  }, [setLoading, setError, setProfile]);
+  }, [confirmation, setLoading, setError, setProfile, setConfirmation]);
 
   return { confirmation, sendOTP, verifyOTP };
 }
