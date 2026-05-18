@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "apps/mobile/AGENTS.md",
+    "packages/shared/AGENTS.md",
+    "packages/config/AGENTS.md"
+  ],
+  "mcp": {
+    "expo": {
+      "type": "remote",
+      "url": "https://mcp.expo.dev/mcp",
+      "oauth": false,
+      "enabled": false,
+      "timeout": 120000
+    },
+    "firebase": {
+      "type": "local",
+      "command": ["C:\\Users\\Anuj\\AppData\\Roaming\\npm\\firebase.cmd", "mcp"],
+      "enabled": true,
+      "timeout": 120000
+    },
+    "supabase": {
+      "type": "remote",
+      "url": "https://mcp.supabase.com/mcp?project_ref=mssrvkovhqlsijmcqacs",
+      "enabled": true,
+      "timeout": 120000
+    },
+    "maestro": {
+      "type": "local",
+      "command": ["C:\\maestro\\maestro\\bin\\maestro.bat", "mcp"],
+      "enabled": true,
+      "timeout": 120000
+    }
+  }
+}

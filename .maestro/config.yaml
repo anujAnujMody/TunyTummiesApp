@@ -1,0 +1,16 @@
+flows:
+  - '**'
+
+includeTags: []
+excludeTags:
+  - wip
+  - subflow
+
+executionOrder:
+  continueOnFailure: false
+
+testOutputDir: .maestro/results
+
+platform:
+  android:
+    disableAnimations: true

@@ -7,6 +7,8 @@ dist/
 build/
 .next/
 .expo/
+**/android/build/
+**/ios/build/
 
 # Lock files (commit pnpm-lock.yaml specifically)
 # pnpm-lock.yaml
@@ -15,6 +17,10 @@ build/
 .env
 .env.local
 .env.*.local
+.env.development
+.env.production
+**/google-services.json
+!apps/mobile/google-services.json
 
 # IDE
 .DS_Store
@@ -23,7 +29,10 @@ build/
 
 # Testing
 coverage/
+.maestro/debug/
+.maestro/results/
 
 # Misc
 *.log
 *.tgz
+*.png
